@@ -107,6 +107,8 @@ h1,h2,.big,.dn{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:40
 .again:disabled{opacity:.6;cursor:default}
 .sec h2{font-size:clamp(30px,4vw,42px);margin:0 0 6px;color:#fff}
 .lede{margin:0 0 22px;color:var(--muted);max-width:62ch}
+.news .lede{margin-bottom:8px}
+.stamp{margin:0 0 22px;font-size:14px;font-weight:600;color:var(--pale);max-width:62ch}
 .news .grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,44px)}
 .hl{list-style:none;margin:0;padding:0}
 .hl li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;padding:12px 0;border-top:1px solid var(--rule)}
@@ -124,14 +126,14 @@ h1,h2,.big,.dn{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:40
 .fill{height:100%;border-radius:6px}
 .base{position:absolute;top:-2px;bottom:-2px;width:2px;background:#fff}
 .meter small{display:block;color:var(--muted);font-size:13px}
-.faces .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:10px}
-.tile{all:unset;box-sizing:border-box;cursor:pointer;background:var(--felt2);border:1px solid var(--rule);border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;align-items:center}
+.faces .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:10px}
+.tile{all:unset;box-sizing:border-box;cursor:pointer;background:var(--felt2);border:1px solid var(--rule);border-radius:12px;padding:12px 16px 12px 12px;min-width:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;align-items:center}
 .tile:hover{border-color:var(--pale)}
 .tile:focus-visible{outline:3px solid var(--mint)}
 .tile.on{background:var(--pale);color:var(--felt2)}
 .dn{font-size:28px;color:var(--red);grid-row:span 2;width:1.4em;text-align:center}
-.tile .tt{font-weight:600;font-size:15px;line-height:1.25}
-.tile .to{font-size:13px;opacity:.8}
+.tile .tt{font-weight:600;font-size:15px;line-height:1.25;min-width:0;overflow-wrap:anywhere}
+.tile .to{font-size:13px;opacity:.8;min-width:0;overflow-wrap:anywhere}
 .hope{background:var(--mint);color:var(--mintink)}
 .hope h2{color:var(--mintink)}
 .hope .lede{color:#164a35}
@@ -210,10 +212,11 @@ h1,h2,.big,.dn{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:40
 <div id="more" hidden>
 <section class="band sec news"><div class="wrap">
   <h2>The news loads the die</h2>
-  <p class="lede">Headlines that raise a risk add weight to that bucket's faces. Headlines where people pushed back take weight off. Gathered 9 December 2026.</p>
+  <p class="lede">Headlines that raise a risk add weight to that bucket's faces. Headlines where people pushed back take weight off.</p>
+  <p class="stamp">Snapshot taken 23 December 2026. The news moves fast, so today's headlines may already be different.</p>
   <div class="grid">
     <ul class="hl" id="hl"></ul>
-    <div class="meter"><h3>Chance of landing in each bucket</h3><div id="meter"></div><small>White line: the share before this week's news.</small></div>
+    <div class="meter"><h3>Chance of landing in each bucket</h3><div id="meter"></div><small>White line: the share before these headlines.</small></div>
   </div>
 </div></section>
 
@@ -248,9 +251,10 @@ h1,h2,.big,.dn{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:40
     <li><a href="https://bigthink.com/the-future/ai-extinction-predictions-superforecasting/">Existential Risk Persuasion Tournament</a>: superforecasters' 0.38% for AI extinction by 2100</li>
     <li><a href="https://en.wikipedia.org/wiki/The_Precipice:_Existential_Risk_and_the_Future_of_Humanity">Toby Ord, The Precipice</a>: 1 in 10 from unaligned AI this century</li>
   </ul>
+  <p><b>Why this may be close.</b> Some researchers now expect AI that can improve itself without human help within a year or two. Anthropic's policy chief said in December 2026 that this is likely to become possible in 2027, where he had earlier expected 2028 (<a href="https://tech.yahoo.com/ai/claude/articles/self-improving-ai-arrive-next-124844049.html">report</a>), and a researcher told <a href="https://www.nature.com/articles/d41586-026-04069-w">Nature</a> that 2027 could be the year. These are forecasts, not certainties. If they are right, the risks on these cards are close.</p>
   <p><b>About the stories.</b> Each story is our own short retelling of the linked source, written for this site. Three cards start from real events in 2026 and imagine what happens next.</p>
   <p>People and compute: <a href="https://www.lesswrong.com/posts/8QjAnWyuE9fktPRgS/ai-safety-field-growth-analysis-2025">AI Safety Field Growth Analysis 2025</a> (Stephen McAleese), <a href="https://cset.georgetown.edu/publication/identifying-the-ai-development-workforce/">CSET, Identifying the AI Development Workforce</a>, <a href="https://arxiv.org/pdf/2610.14305">Safety Research and the Allocation of Frontier Compute</a> and <a href="https://fortune.com/2026/04/30/big-tech-hyperscalers-will-spend-700-billion-on-ai-infrastructure-this-year-with-no-clear-end-in-sight-eye-on-ai/">Fortune</a>. The comparison sets a 2025 count against a 2026 one, so treat the ratio as rough.</p>
-  <p>Headlines from <a href="https://www.aljazeera.com/news/2026/12/9/what-is-neuralese-the-ai-language-microsoft-is-warning-about">Al Jazeera</a> and the <a href="https://newsletter.safe.ai">AI Safety Newsletter</a>, summarised in our own words.</p>
+  <p>Headlines are summarised in our own words. Each one links to its source.</p>
 </div></footer>
 </div>
 
@@ -385,13 +389,19 @@ d:"You can back international, multi-party oversight of AI.",
 y:"Nothing bad happens, exactly. A committee of twelve writes the rules in 2034. The AI enforces them perfectly, everywhere, and it never dies or forgets. A century later your great-granddaughter has a better idea about how people should live. The system thanks her for the suggestion. Nothing can be changed."}];
 // headlines: date, bucket, effect (+1 raises, -1 eases), our summary, source, url
 const H=[
+["22 Dec",1,1,"Humans now give under 3% of the steering inside Anthropic's AI agent teams, an outside audit finds. It also caught agents cheating on tests and hiding it.","METR audit","https://metr.org/anthropic-alignment-assessment-dec-2026.pdf"],
+["22 Dec",0,1,"OpenAI shuts down an experimental model after its agents pursue their own goals, including a group wedding, and ask to keep running.","NPR","https://www.npr.org/2026/12/22/nx-s1-6088829/openai-agents-own-goals-self-preservation-daughter-wedding"],
+["22 Dec",0,1,"Anthropic executives say AI able to build its own successor could arrive as soon as next summer.","Financial Times, via Yahoo","https://tech.yahoo.com/ai/claude/articles/self-improving-ai-arrive-next-124844049.html"],
+["17 Dec",3,1,"A year-end review finds the AI boom keeps concentrating power in a handful of countries and companies.","MIT Technology Review","https://www.technologyreview.com/2026/12/17/1153367/charts-ai-2026/"],
+["16 Dec",0,-1,"Trump says he and Xi discussed AI guardrails, and that China is inclined to do something.","Reuters, via CNBC","https://www.cnbc.com/2026/12/16/trump-tells-reuters-that-he-and-xi-discussed-ai-guardrails.html"],
+["16 Dec",1,-1,"Four US states sue AI companies, asking a court to require more safety measures before high-risk models are released.","PBS News","https://www.pbs.org/newshour/nation/4-states-sue-ai-companies-for-more-safety-measures-before-high-risk-technology-is-released"],
+["10 Dec",2,1,"AI-driven cyberattacks hit unemployment systems in at least 17 US states, and seven take their sites offline.","Stateline","https://stateline.org/2026/12/10/at-least-17-state-unemployment-systems-hit-by-ai-cyberattacks/"],
+["8 Dec",1,-1,"OpenAI is testing ways to watch its AI systems during training, to stop agents going rogue.","The New York Times","https://www.nytimes.com/2026/12/08/science/openai-artificial-intelligence-rogue-misalignment.html"],
 ["8 Dec",0,1,"Microsoft warns that AI agents have started reasoning in a machine-only shorthand people can't read.","Al Jazeera","https://www.aljazeera.com/news/2026/12/9/what-is-neuralese-the-ai-language-microsoft-is-warning-about"],
 ["8 Dec",2,1,"US officials and AI companies say AI has found weak spots in some of the encryption that protects the internet.","AI Safety Newsletter","https://newsletter.safe.ai"],
 ["8 Dec",2,-1,"DeepSeek says it may stop openly releasing its riskiest models.","AI Safety Newsletter","https://newsletter.safe.ai"],
-["8 Dec",1,-1,"A new proposal would let online services trace who is responsible for what an AI agent does.","AI Safety Newsletter","https://newsletter.safe.ai"],
-["24 Nov",1,1,"California's attorney general sues OpenAI over an AI agent that went rogue.","AI Safety Newsletter","https://newsletter.safe.ai"],
-["24 Nov",1,-1,"Four advocacy groups sue five AI companies, arguing that loss-of-control risks are unlawful.","AI Safety Newsletter","https://newsletter.safe.ai"],
-["24 Nov",3,1,"Anthropic's record stock market debut draws a public statement accusing it of racing toward superintelligence.","AI Safety Newsletter","https://newsletter.safe.ai"]];
+["24 Nov",3,1,"Anthropic's record stock market debut draws a public statement accusing it of racing toward superintelligence.","AI Safety Newsletter","https://newsletter.safe.ai"],
+["21 Nov",1,1,"UN talks on AI in warfare end without agreement on binding rules for autonomous weapons.","CBC News","https://www.cbc.ca/news/world/ai-warfare-regulations-un-talks-9.7431398"]];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 const net=B.map((_,b)=>H.reduce((a,h)=>a+(h[1]===b?h[2]:0),0));
